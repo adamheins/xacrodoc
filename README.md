@@ -295,6 +295,18 @@ Both `to_mjcf_file` and `to_mjcf_string` accept keyword arguments corresponding
 to the Mujoco URDF compiler
 [extension](https://mujoco.readthedocs.io/en/stable/modeling.html#curdf).
 
+Mujoco attaches the root link of a URDF to the world, and by default its mass
+and inertia are then missing from the MJCF. If your robot has a floating base
+(e.g., a quadruped or a drone), add a floating joint to your xacro file before
+converting it. Here `base_link` is the root link of the robot:
+```xml
+<link name="world"/>
+<joint name="root" type="floating">
+  <parent link="world"/>
+  <child link="base_link"/>
+</joint>
+```
+
 MJCF conversion is also available in the command line tool (see below).
 
 ## Development
