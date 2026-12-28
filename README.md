@@ -307,8 +307,6 @@ converting it. Here `base_link` is the root link of the robot:
 </joint>
 ```
 
-MJCF conversion is also available in the command line tool (see below).
-
 ## Development
 
 ### Testing
